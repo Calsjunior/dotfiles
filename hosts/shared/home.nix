@@ -49,6 +49,7 @@
   };
 
   cli = {
+    btop.enable = true;
     core.enable = true;
     formatters.enable = true;
     git = {
