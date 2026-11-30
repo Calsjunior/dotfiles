@@ -1,6 +1,5 @@
 local apps = require("modules.programs")
 local monitor_utils = require("scripts.monitor_utils")
-local recorder = require("scripts.recorder")
 local main_mod = "SUPER"
 local ipc = apps.ipc
 
@@ -26,12 +25,14 @@ hl.bind(main_mod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(ipc .. " screenshot-regi
 hl.bind(main_mod .. " + PRINT", hl.dsp.exec_cmd(ipc .. " screenshot-fullscreen"))
 hl.bind(main_mod .. " + ALT + PRINT", hl.dsp.exec_cmd(ipc .. " plugin fel/ocr:ocr all ocr-region"))
 
--- Record
-hl.bind(main_mod .. " + R", hl.dsp.exec_cmd(recorder.mon_mic))
-hl.bind(main_mod .. " + ALT + R", hl.dsp.exec_cmd(recorder.mon))
-hl.bind(main_mod .. " + SHIFT + R", hl.dsp.exec_cmd(recorder.region_mic))
-hl.bind(main_mod .. " + SHIFT + ALT + R", hl.dsp.exec_cmd(recorder.region))
-hl.bind(main_mod .. " + CTRL + R", hl.dsp.exec_cmd(recorder.stop))
+-- Record & Replay
+local sr = ipc .. " plugin noctalia/screen_recorder:service all "
+hl.bind(main_mod .. " + R", hl.dsp.exec_cmd(sr .. "start focused"))
+hl.bind(main_mod .. " + SHIFT + R", hl.dsp.exec_cmd(sr .. "start region"))
+hl.bind(main_mod .. " + ALT + R", hl.dsp.exec_cmd(sr .. "start portal"))
+hl.bind(main_mod .. " + CTRL + R", hl.dsp.exec_cmd(sr .. "stop"))
+hl.bind(main_mod .. " + F9", hl.dsp.exec_cmd(sr .. "replay-toggle"))
+hl.bind(main_mod .. " + F10", hl.dsp.exec_cmd(sr .. "replay-save"))
 
 -- Utility Scripts
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
