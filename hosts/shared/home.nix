@@ -28,6 +28,7 @@
             directory = "${config.xdg.userDirs.videos}/recordings";
             video_encoder = "cpu";
             video_source = "focused";
+            replay_enabled = true;
           };
           "thepunkoff/pomodoro" = { };
           "fel/ocr".extraPaths = with pkgs; [
