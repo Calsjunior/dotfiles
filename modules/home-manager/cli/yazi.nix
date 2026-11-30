@@ -176,40 +176,39 @@
 
       /*nixfmt:disable*/
       settings = {
-        mgr = {
-          sort_by = "natural";
-        };
-        plugin = {
-          prepend_fetchers = [
-            { url = "*";  run = "git"; group = "git"; }
-            { url = "*/"; run = "git"; group = "git"; }
-          ];
-        };
+        mgr.sort_by = "natural";
+        opener.open = [
+          { run = "xdg-open %s1"; desc = "Open"; orphan = true; for = "linux"; }
+        ];
+        plugin.prepend_fetchers = [
+          { url = "*";  run = "git"; group = "git"; }
+          { url = "*/"; run = "git"; group = "git"; }
+        ];
       };
 
       keymap =
-      let
-        recent = pkgs.writeShellScript "yazi-recent" ''
-          f="''${XDG_STATE_HOME:-$HOME/.local/state}/yazi/yazi-recent"
-          [ -r "$f" ] || exit 0
-          cd "$HOME" || exit 1
+        let
+          recent = pkgs.writeShellScript "yazi-recent" ''
+            f="''${XDG_STATE_HOME:-$HOME/.local/state}/yazi/yazi-recent"
+            [ -r "$f" ] || exit 0
+            cd "$HOME" || exit 1
 
-          sel=$(
-            tac "$f" | awk '!seen[$0]++' \
-              | sed "s#^$HOME/##" | grep -v '^$' \
-              | xargs -d '\n' ${pkgs.eza}/bin/eza -1d --classify=always --color=always --no-quotes --sort=none 2>/dev/null \
-              | sed -E 's/ \x1b\[[0-9;]*m->.*$//' \
-              | ${pkgs.fzf}/bin/fzf --ansi
-          ) || exit 0
+            sel=$(
+              tac "$f" | awk '!seen[$0]++' \
+                | sed "s#^$HOME/##" | grep -v '^$' \
+                | xargs -d '\n' ${pkgs.eza}/bin/eza -1d --classify=always --color=always --no-quotes --sort=none 2>/dev/null \
+                | sed -E 's/ \x1b\[[0-9;]*m->.*$//' \
+                | ${pkgs.fzf}/bin/fzf --ansi
+            ) || exit 0
 
-          [[ $sel == /* ]] || sel="$HOME/$sel"
-          [ -e "$sel" ] || sel=''${sel%[*@=|]}
-          [ -d "$sel" ] && action=cd || action=reveal
-          ya emit "$action" "$sel"
-        '';
-      in {
-        mgr = {
-          prepend_keymap = [
+            [[ $sel == /* ]] || sel="$HOME/$sel"
+            [ -e "$sel" ] || sel=''${sel%[*@=|]}
+            [ -d "$sel" ] && action=cd || action=reveal
+            ya emit "$action" "$sel"
+          '';
+        in
+        {
+          mgr.prepend_keymap = [
             { on = [ "F" ];     run = "plugin smart-filter";         desc = "Smart Filter"; }
             { on = [ "S" ];     run = "plugin fr rg";                desc = "Search file by content"; }
             { on = [ "c" "m" ]; run = "plugin chmod";                desc = "Chmod on selected files"; }
@@ -219,7 +218,6 @@
             { on = [ "g" "r" ]; run = "shell '${recent}' --block";   desc = "Recent dir and files (fzf)"; }
           ];
         };
-      };
       /*nixfmt:enable*/
 
       plugins = with pkgs.yaziPlugins; {
