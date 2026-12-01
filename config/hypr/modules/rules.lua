@@ -1,22 +1,53 @@
-local apps = require("modules.programs")
-local monitors = require("modules.monitors")
+-- stylua: ignore start
+local apps            = require("modules.programs")
+local monitors        = require("modules.monitors")
+local primary_monitor = os.getenv("PRIMARY_MONITOR") or monitors.internal.output
 
--- Remove gaps when there is only 1 tiled window on screen
-hl.workspace_rule({
-  workspace = "w[tv1]",
-  gaps_out = 0,
-  gaps_in = 0,
-})
+local function win_rule(name, match, opts)
+  local rule = { name = name, match = match }
+  for k, v in pairs(opts or {}) do rule[k] = v end
+  hl.window_rule(rule)
+end
 
--- Remove borders and rounding for that single window
-hl.window_rule({
-  name = "smart-gaps-border",
-  match = { workspace = "w[tv1]", float = false },
+local function ws_rule(workspace, opts)
+  local rule = { workspace = workspace }
+  for k, v in pairs(opts or {}) do rule[k] = v end
+  hl.workspace_rule(rule)
+end
+
+-- Window rules ===============================================================
+win_rule("smart-gaps-border", { workspace = "w[tv1]", float = false }, {
   border_size = 0,
-  rounding = 0,
+  rounding    = 0,
 })
 
--- Auto launch Zen into web special workspace if empty
+win_rule("zen-browser-special", { class = "^(zen.*)$" }, {
+  workspace = "special:web silent",
+})
+
+win_rule("termfilechooser-dialog", { class = "^(termfilechooser)$" }, {
+  float  = true,
+  size   = "900 600",
+  center = true,
+})
+
+win_rule("screen-share-picker", { class = "^(xdg-desktop-portal-.*|hyprland-share-picker)$" }, {
+  float = true,
+  size  = "900 600",
+})
+
+-- Workspace rules ============================================================
+-- Remove gaps when only 1 tiled window is visible
+ws_rule("w[tv1]", { gaps_out = 0, gaps_in = 0 })
+
+for i = 1, 5 do
+  ws_rule(tostring(i), {
+    monitor    = primary_monitor,
+    persistent = true,
+  })
+end
+
+-- Event hooks ================================================================
 local web_spawning = false
 hl.on("workspace.created", function(ws)
   if ws.name == "special:web" and ws.is_empty and not web_spawning then
@@ -25,46 +56,8 @@ hl.on("workspace.created", function(ws)
   end
 end)
 
-hl.on("window.open", function()
-  web_spawning = false
-end)
-
-hl.window_rule({
-  name = "zen-browser-special",
-  match = { class = "^(zen.*)$" },
-  workspace = "special:web silent",
-})
-
--- Force the terminal file chooser to float and center like a real popup dialog
-hl.window_rule({
-  name = "termfilechooser-dialog",
-  match = { class = "^(termfilechooser)$" },
-  float = true,
-  size = "900 600",
-  center = true,
-})
-
--- Force GTK screen sharer and portal dialogs to float
-hl.window_rule({
-  name = "screen-share-picker",
-  match = { class = "^(xdg-desktop-portal-.*|hyprland-share-picker)$" },
-  float = true,
-  size = "900 600",
-})
-
--- Auto-center floating windows on open
 hl.on("window.open", function(w)
-  if w.floating then
-    hl.dispatch(hl.dsp.window.center())
-  end
+  web_spawning = false
+  if w and w.floating then hl.dispatch(hl.dsp.window.center()) end
 end)
-
--- Persistence workspace
-local primary_monitor = os.getenv("PRIMARY_MONITOR") or monitors.internal.output
-for i = 1, 5 do
-  hl.workspace_rule({
-    workspace = tostring(i),
-    monitor = primary_monitor,
-    persistent = true,
-  })
-end
+-- stylua: ignore end
