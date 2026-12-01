@@ -26,7 +26,7 @@
             color_range = "full";
             copy_to_clipboard = true;
             directory = "${config.xdg.userDirs.videos}/recordings";
-            video_encoder = "cpu";
+            video_encoder = "gpu";
             video_source = "focused";
             replay_enabled = true;
           };
