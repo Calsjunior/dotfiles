@@ -15,10 +15,11 @@
           autoload
           autosub
           autosubsync-mpv
+          cut
+          eisa01.smartskip
           modernz
           mpv-playlistmanager
           thumbfast
-          eisa01.smartskip
         ];
       };
 
@@ -149,8 +150,8 @@
         "d" = "cycle deband";
         "D" = "cycle deinterlace";
         "n" = "cycle video-unscaled";
-        "C" = "cycle-values video-aspect-override \"16:9\" \"4:3\" \"2.35:1\" \"-1\"";
-        "a" = "cycle audio";
+        "Alt+v" = "cycle-values video-aspect-override \"16:9\" \"4:3\" \"2.35:1\" \"-1\"";
+        "Alt+a" = "cycle audio";
         "A" = "cycle audio down";
         "s" = "cycle sub";
         "S" = "cycle sub down";
