@@ -4,13 +4,12 @@
     ../shared/home.nix
   ];
 
-  home.sessionVariables = {
-    PRIMARY_MONITOR = "DP-1";
+  home = {
+    sessionVariables.PRIMARY_MONITOR = "DP-1";
+    file.".ignore".text = ''
+      games
+    '';
   };
-
-  home.file.".ignore".text = ''
-    games
-  '';
 
   gui.gaming = {
     enable = true;

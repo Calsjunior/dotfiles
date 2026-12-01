@@ -4,13 +4,9 @@
     ../shared/home.nix
   ];
 
-  home.sessionVariables = {
-    PRIMARY_MONITOR = "eDP-1";
-  };
+  home.sessionVariables.PRIMARY_MONITOR = "eDP-1";
 
-  cli = {
-    media.enable = true;
-  };
+  cli.media.enable = true;
 
   desktop = {
     noctalia = {
