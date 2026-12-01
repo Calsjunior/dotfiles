@@ -53,10 +53,7 @@ in
 
         steam.settings = {
           runner.args = "-silent";
-          system = {
-            gamemode = false;
-            env = protonEnv // mangohud.env;
-          };
+          system.env = protonEnv // mangohud.env;
         };
       };
     };
