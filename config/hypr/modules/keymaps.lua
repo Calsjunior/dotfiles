@@ -26,7 +26,7 @@ end
 bind("Return", apps.terminal)
 bind("C",      apps.editor)
 bind("B",      hl.dsp.workspace.toggle_special("web"))
-bind("E",      apps.fileManager)
+bind("E",      apps.file_manager)
 bind("O",      apps.session)
 
 -- Noctalia ===================================================================
