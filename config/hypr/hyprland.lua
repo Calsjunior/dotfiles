@@ -7,3 +7,6 @@ require("modules.keymaps")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
+
+-- Local overrides (gitignored) ===============================================
+pcall(require, "local")
