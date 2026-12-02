@@ -8,7 +8,10 @@
   options.sys.gaming.enable = lib.mkEnableOption "system configurations for gaming (Gamemode, SOCD)";
 
   config = lib.mkIf config.sys.gaming.enable {
-    programs.gamemode.enable = true;
+    programs.gamemode = {
+      enable = true;
+      settings.general.renice = 10;
+    };
     users.users.${user}.extraGroups = [ "gamemode" ];
 
     boot.kernelModules = lib.optional (lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.14") "ntsync";
@@ -22,45 +25,55 @@
       "cpuset"
     ];
 
-    services.kanata = {
-      enable = true;
-      keyboards = {
-        internalKeyboard = {
-          extraDefCfg = ''
-            process-unmapped-keys yes
-          '';
-          config = ''
-            (defsrc)
+    services = {
+      kanata = {
+        enable = true;
+        keyboards = {
+          internalKeyboard = {
+            extraDefCfg = ''
+              process-unmapped-keys yes
+            '';
+            config = ''
+              (defsrc)
 
-            (defvirtualkeys
-              out-a a
-              out-d d
-              a-held nop0
-              d-held nop1
+              (defvirtualkeys
+                out-a a
+                out-d d
+                a-held nop0
+                d-held nop1
 
-              a-rel (multi
-                      (on-press release-vkey a-held)
-                      (on-press release-vkey out-a)
-                      (switch ((input virtual d-held)) (on-press press-vkey out-d) break () XX break))
-              d-rel (multi
-                      (on-press release-vkey d-held)
-                      (on-press release-vkey out-d)
-                      (switch ((input virtual a-held)) (on-press press-vkey out-a) break () XX break))
-            )
+                a-rel (multi
+                        (on-press release-vkey a-held)
+                        (on-press release-vkey out-a)
+                        (switch ((input virtual d-held)) (on-press press-vkey out-d) break () XX break))
+                d-rel (multi
+                        (on-press release-vkey d-held)
+                        (on-press release-vkey out-d)
+                        (switch ((input virtual a-held)) (on-press press-vkey out-a) break () XX break))
+              )
 
-            (deflayermap (base)
-              a (multi
-                  (on-press press-vkey a-held)
-                  (on-press release-vkey out-d)
-                  (on-press press-vkey out-a)
-                  (on-release tap-vkey a-rel))
-              d (multi
-                  (on-press press-vkey d-held)
-                  (on-press release-vkey out-a)
-                  (on-press press-vkey out-d)
-                  (on-release tap-vkey d-rel))
-            )
-          '';
+              (deflayermap (base)
+                a (multi
+                    (on-press press-vkey a-held)
+                    (on-press release-vkey out-d)
+                    (on-press press-vkey out-a)
+                    (on-release tap-vkey a-rel))
+                d (multi
+                    (on-press press-vkey d-held)
+                    (on-press release-vkey out-a)
+                    (on-press press-vkey out-d)
+                    (on-release tap-vkey d-rel))
+              )
+            '';
+          };
+        };
+      };
+
+      scx-loader = {
+        enable = true;
+        config = {
+          default_sched = "scx_lavd";
+          default_mode = "Gaming";
         };
       };
     };
