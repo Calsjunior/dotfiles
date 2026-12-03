@@ -7,9 +7,12 @@
 let
   cfg = config.gui.gaming;
 
-  protonEnv = {
-    PROTON_ENABLE_NVAPI = "1";
-    PROTON_ENABLE_WAYLAND = "1"; # native Wayland, could break some games
+  proton = {
+    package = pkgs.proton-ge-bin;
+    env = {
+      PROTON_ENABLE_NVAPI = "1";
+      PROTON_ENABLE_WAYLAND = "1"; # native Wayland, could break some games
+    };
   };
 
   mangohud = {
@@ -39,21 +42,26 @@ in
         pkgs.gamemode
         mangohud.package
       ];
+      protonPackages = [ proton.package ];
+      defaultWinePackage = proton.package;
 
-      # Steam can't see Lutris's extraPackages, so it gets its own copy
+      # Steam can't see Lutris's extraPackages, so it gets its own copy.
       steamPackage = pkgs.steam.override {
         extraPkgs = _: [ mangohud.package ];
+        extraEnv.STEAM_EXTRA_COMPAT_TOOLS_PATHS = lib.makeSearchPathOutput "steamcompattool" "" [
+          proton.package
+        ];
       };
 
       runners = {
-        wine.settings.system.env = protonEnv // {
+        wine.settings.system.env = proton.env // {
           DXVK_STATE_CACHE_PATH = "${config.home.homeDirectory}/.cache/dxvk";
           DXVK_HUD = "0";
         };
 
         steam.settings = {
           runner.args = "-silent";
-          system.env = protonEnv // mangohud.env;
+          system.env = proton.env // mangohud.env;
         };
       };
     };
