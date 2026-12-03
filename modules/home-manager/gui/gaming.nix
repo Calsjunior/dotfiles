@@ -7,6 +7,14 @@
 let
   cfg = config.gui.gaming;
 
+  mangohud = {
+    package = pkgs.mangohud;
+    env = {
+      MANGOHUD = "1";
+      MANGOHUD_CONFIG = "fps,cpu_temp,gpu_temp,ram,toggle_hud=grave,no_display";
+    };
+  };
+
   proton = {
     package = pkgs.proton-ge-bin;
     env = {
@@ -15,13 +23,11 @@ let
     };
   };
 
-  mangohud = {
-    package = pkgs.mangohud;
-    env = {
-      MANGOHUD = "1";
-      MANGOHUD_CONFIG = "fps,cpu_temp,gpu_temp,ram,toggle_hud=grave,no_display";
-    };
+  sdlWayland = {
+    SDL_VIDEO_DRIVER = "wayland";
+    SDL_VIDEODRIVER = "wayland";
   };
+
 in
 {
   options.gui.gaming = {
@@ -61,8 +67,10 @@ in
 
         steam.settings = {
           runner.args = "-silent";
-          system.env = proton.env // mangohud.env;
+          system.env = proton.env // mangohud.env // sdlWayland;
         };
+
+        linux.settings.system.env = sdlWayland;
       };
     };
 
