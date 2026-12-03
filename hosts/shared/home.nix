@@ -21,12 +21,13 @@
       plugins = lib.mkMerge [
         {
           "noctalia/notes".settings.notes_dir = "${config.xdg.userDirs.documents}/notes";
-          "noctalia/screen_recorder".settings = {
+          "noctalia/screen_recorder".settings = rec {
             audio_source = "both";
             color_range = "full";
             copy_to_clipboard = true;
             directory = "${config.xdg.userDirs.videos}/recordings";
             video_encoder = "gpu";
+            video_codec = if video_encoder == "gpu" then "hevc" else "h264";
             video_source = "focused";
             replay_enabled = true;
           };
