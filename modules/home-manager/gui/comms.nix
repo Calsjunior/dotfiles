@@ -10,13 +10,15 @@
   config = lib.mkIf config.gui.comms.enable {
     home.packages = with pkgs; [ telegram-desktop ];
 
-    programs.vesktop = {
+    programs.equibop = {
       enable = true;
-      mutableSettings = true;
-      settings.minimizeToTray = false;
+      settings = {
+        arRPC = true;
+        hardwareVideoEncoding = true;
+        minimizeToTray = true;
+      };
 
-      vencord = {
-        mutableSettings = true;
+      equicord = {
         settings = {
           useQuickCss = true;
           enabledThemes = [ "discord-system24.css" ];
