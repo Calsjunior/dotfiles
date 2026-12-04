@@ -32,7 +32,7 @@
 
         fullscreen = "yes";
         force-seekable = "yes";
-        keep-open = "yes";
+        keep-open = "always";
         reset-on-next-file = "pause";
         save-position-on-quit = "yes";
         watch-later-options = "start,volume,mute,sub-delay,sub-visibility,sid,aid,speed";
