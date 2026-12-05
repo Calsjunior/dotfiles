@@ -8,6 +8,7 @@
       settings = {
         color_theme = "gruvbox_dark_v2.theme";
         vim_keys = true;
+        proc_tree = true;
       };
     };
   };
