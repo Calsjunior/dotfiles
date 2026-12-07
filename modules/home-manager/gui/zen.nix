@@ -266,7 +266,6 @@ in
           "a5f6a231-e3c8-4ce8-8a8e-3e93efd6adec" # Cleaned URL bars
           "32aca67a-ffdd-49e7-95c7-1821793610ca" # Custom Statusbar
           "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
-          "81fcd6b3-f014-4796-988f-6c3cb3874db8" # Zen Context Menu
         ];
       };
     };
