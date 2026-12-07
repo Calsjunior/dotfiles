@@ -107,6 +107,12 @@ later(function()
   require("yazi").setup({ open_for_directories = true })
 end)
 
+-- Grugfar ====================================================================
+later(function()
+  add({ "https://github.com/MagicDuck/grug-far.nvim" })
+  require("grug-far").setup({ headerMaxWidth = 80 })
+end)
+
 -- For nix-flakes with direnv =================================================
 now(function()
   add({ "https://github.com/NotAShelf/direnv.nvim" })

@@ -157,15 +157,8 @@ nmap_leader("s:", '<Cmd>Pick history scope=":"<CR>', "Command History")
 nmap_leader("sn", function() require("mini.notify").show_history() end, "Notifications")
 nmap_leader("sw", '<Cmd>Pick grep pattern="<cword>"<CR>', "Grep word")
 nmap_leader("st", '<Cmd>Pick grep pattern="TODO|FIXME|HACK|NOTE"<CR>', "TODOs (project)")
-nmap_leader("sr", function() -- Simulate grugfar behavior using mini.pick + quickfix
-  vim.ui.input({ prompt = "Replace: " }, function(search)
-    if not search or search == "" then return end
-    vim.ui.input({ prompt = "With: " }, function(replace)
-      if not replace then return end
-      vim.cmd(string.format("cdo s/%s/%s/ge | update", search, replace))
-    end)
-  end)
-end, "Replace in Quickfix lines")
+nmap_leader("sr", function() require("grug-far").open({ transient = true, prefills = { flags = "--fixed-strings" } }) end, "Search and Replace")
+xmap_leader("sr", function() require("grug-far").open({ transient = true, prefills = { flags = "--fixed-strings" } }) end, "Search and Replace (selection)")
 
 -- t is for 'Terminal' (Kitty splits/tabs) ------------------------------------
 nmap_leader("tv", function() Config.kitty_launch({ "--location=vsplit" }) end, "Kitty Split Vertical")
