@@ -16,6 +16,12 @@ in
       description = "Enable 32-bit graphics support.";
     };
 
+    open = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Use NVIDIA's open kernel modules (Turing or newer GPU only).";
+    };
+
     prime = {
       enable = lib.mkEnableOption "Enable PRIME Hybrid Offload";
       intelBusId = lib.mkOption {
@@ -36,7 +42,7 @@ in
       enable32Bit = cfg.enable32Bit;
     };
     hardware.nvidia = {
-      open = false;
+      open = cfg.open;
       nvidiaSettings = true;
       powerManagement.enable = true;
       powerManagement.finegrained = cfg.prime.enable;
