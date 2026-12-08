@@ -1,0 +1,95 @@
+{
+  "Module with enable option": {
+    "prefix": "nixmod",
+    "body": [
+      "{ config, lib, ... }:",
+      "let",
+      "  cfg = config.${1:sys.name};",
+      "in",
+      "{",
+      "  options.$1 = {",
+      "    enable = lib.mkEnableOption \"${2:description}\";",
+      "    $3",
+      "  };",
+      "",
+      "  config = lib.mkIf cfg.enable {",
+      "    $0",
+      "  };",
+      "}"
+    ],
+    "description": "Module skeleton with enable option and cfg alias"
+  },
+  "mkOption": {
+    "prefix": "mkopt",
+    "body": [
+      "${1:name} = lib.mkOption {",
+      "  type = lib.types.${2:str};",
+      "  default = ${3:null};",
+      "  description = \"${4:description}\";",
+      "};"
+    ],
+    "description": "lib.mkOption"
+  },
+  "mkEnableOption": {
+    "prefix": "mkenable",
+    "body": ["enable = lib.mkEnableOption \"${1:description}\";"],
+    "description": "lib.mkEnableOption"
+  },
+  "mkIf": {
+    "prefix": "mkif",
+    "body": ["lib.mkIf ${1:cond} {", "  $0", "}"],
+    "description": "lib.mkIf block"
+  },
+  "mkMerge": {
+    "prefix": "mkmerge",
+    "body": [
+      "lib.mkMerge [",
+      "  {",
+      "    $1",
+      "  }",
+      "  (lib.mkIf ${2:cond} {",
+      "    $0",
+      "  })",
+      "]"
+    ],
+    "description": "lib.mkMerge with a conditional part"
+  },
+  "writeShellApplication": {
+    "prefix": "wsa",
+    "body": [
+      "${1:name} = pkgs.writeShellApplication {",
+      "  name = \"$1\";",
+      "  runtimeInputs = with pkgs; [ $2 ];",
+      "  text = ''",
+      "    $0",
+      "  '';",
+      "};"
+    ],
+    "description": "Shell script as a package with injected deps"
+  },
+  "overrideAttrs": {
+    "prefix": "override",
+    "body": ["${1:pkg}.overrideAttrs (old: {", "  $0", "})"],
+    "description": "Override a package's attributes"
+  },
+  "Overlay": {
+    "prefix": "overlay",
+    "body": [
+      "final: prev: {",
+      "  ${1:name} = prev.$1.overrideAttrs (old: {",
+      "    $0",
+      "  });",
+      "}"
+    ],
+    "description": "Overlay that overrides one package"
+  },
+  "devShell": {
+    "prefix": "devshell",
+    "body": [
+      "devShells.${1:default} = pkgs.mkShell {",
+      "  packages = with pkgs; [ $0 ];",
+      "};"
+    ],
+    "description": "mkShell dev shell"
+  }
+}
