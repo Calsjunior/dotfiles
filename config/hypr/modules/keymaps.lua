@@ -53,9 +53,9 @@ bind("F9",        sr .. "replay-toggle")
 bind("F10",       sr .. "replay-save")
 
 -- Utility Scripts ============================================================
-bind("SHIFT + C",        "hyprpicker -a")
-bind("SHIFT + code:201", "hyprctl switchxkblayout current next")
-bind("F2",               monitor_utils.toggle_refresh_rate)
+bind("SHIFT + C",     "hyprpicker -a")
+bind("SHIFT + SPACE", "hyprctl switchxkblayout current next")
+bind("F2",            monitor_utils.toggle_refresh_rate)
 
 -- Window Focus, Move & Floating ==============================================
 local directions = {
