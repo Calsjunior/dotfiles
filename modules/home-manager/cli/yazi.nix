@@ -258,5 +258,98 @@
         };
       };
     };
+
+    xdg =
+      let
+        yaziWindow = pkgs.writeShellScript "yazi-window" ''
+          [ $# -eq 0 ] && set -- "$HOME"
+          exec ${config.cli.yazi.terminalCmd} --class termfilechooser -e yazi "$@"
+        '';
+
+        fileManagerService =
+          pkgs.writers.writePython3 "yazi-filemanager1"
+            {
+              libraries = with pkgs.python3Packages; [
+                dbus-python
+                pygobject3
+              ];
+              doCheck = false;
+            }
+            /* python */ ''
+              import subprocess
+              import sys
+              from urllib.parse import unquote, urlparse
+
+              import dbus
+              import dbus.service
+              from dbus.mainloop.glib import DBusGMainLoop
+              from gi.repository import GLib
+
+              LAUNCHER = sys.argv[1]
+
+              loop = GLib.MainLoop()
+
+
+              def to_paths(uris):
+                  paths = []
+                  for uri in uris:
+                      parsed = urlparse(uri)
+                      if parsed.scheme == "file":
+                          paths.append(unquote(parsed.path))
+                  return paths
+
+
+              class FileManager(dbus.service.Object):
+                  def _open(self, uris):
+                      paths = to_paths(uris)
+                      if paths:
+                          subprocess.Popen([LAUNCHER, *paths], start_new_session=True)
+                      GLib.timeout_add(200, loop.quit)
+
+                  @dbus.service.method("org.freedesktop.FileManager1", in_signature="ass")
+                  def ShowItems(self, uris, startup_id):
+                      self._open(uris)
+
+                  @dbus.service.method("org.freedesktop.FileManager1", in_signature="ass")
+                  def ShowFolders(self, uris, startup_id):
+                      self._open(uris)
+
+                  @dbus.service.method("org.freedesktop.FileManager1", in_signature="ass")
+                  def ShowItemProperties(self, uris, startup_id):
+                      self._open(uris)
+
+
+              DBusGMainLoop(set_as_default=True)
+              bus = dbus.SessionBus()
+              name = dbus.service.BusName("org.freedesktop.FileManager1", bus, do_not_queue=True)
+              FileManager(bus, "/org/freedesktop/FileManager1")
+              loop.run()
+            '';
+      in
+      {
+        dataFile."dbus-1/services/org.freedesktop.FileManager1.service".text = ''
+          [D-BUS Service]
+          Name=org.freedesktop.FileManager1
+          Exec=${fileManagerService} ${yaziWindow}
+        '';
+
+        desktopEntries.yazi = {
+          name = "Yazi";
+          exec = "${yaziWindow} %F";
+          terminal = false;
+          mimeType = [ "inode/directory" ];
+          categories = [
+            "System"
+            "FileManager"
+          ];
+        };
+
+        mimeApps = {
+          enable = true;
+          defaultApplications = {
+            "inode/directory" = [ "yazi.desktop" ];
+          };
+        };
+      };
   };
 }
