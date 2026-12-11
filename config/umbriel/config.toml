@@ -1,0 +1,250 @@
+# Session  [include.optional]  [general]  =====================================
+[include.optional]
+files = [
+  "local.toml",
+  "noctalia.toml",
+]
+
+[general]
+autostart = [
+  "noctalia",
+  "kitty -1 --start-as=hidden",
+]
+show_cheatsheet            = false
+xwayland                   = true
+xwayland_native_resolution = true
+
+# Monitors / Outputs  [output.*]  [[workspace]]  [workspaces]  ================
+[output.eDP-1]
+mode       = "1920x1080@60"
+scale      = 1.0
+workspaces = "global"
+
+[output.DP-1]
+mode           = "1920x1080@165"
+scale          = 1.0
+workspaces     = "global"
+direct_scanout = false
+
+[[workspace]]
+name = "1"
+
+[[workspace]]
+name = "2"
+
+[[workspace]]
+name = "3"
+
+[[workspace]]
+name = "4"
+
+[[workspace]]
+name = "5"
+
+[workspaces]
+back_and_forth = true
+
+# Input  [input.*]  ===========================================================
+[input.keyboard]
+layout         = "us,kh"
+options        = "caps:escape"
+repeat_rate    = 35
+repeat_delay   = 200
+numlock_toggle = false
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.mouse]
+sensitivity    = 0.2
+accel_profile  = "flat"
+natural_scroll = false
+
+[input.touchpad]
+sensitivity          = 1.0
+accel_profile        = "flat"
+tap                  = true
+natural_scroll       = true
+disable_while_typing = true
+drag_lock            = "off"
+click_method         = "button_areas"
+scroll_factor        = 0.2
+
+[input.touchpad.gestures.three_finger]
+up    = "workspaces"
+down  = "workspaces"
+left  = "workspaces"
+right = "workspaces"
+
+# Look and Layout  [animation]  [appearance]  [overview]  [layout]  ===========
+[animation.scratchpad]
+dim = 0.3
+
+[appearance]
+border_width  = 1
+corner_radius = 14
+
+[overview]
+titles        = false
+close_buttons = false
+
+[layout.struts]
+left   = -2
+right  = -2
+top    = -2
+bottom = -2
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused          = "never"
+
+[layout.dwindle]
+preserve_split = true
+
+[layout.master]
+new_becomes_master = true
+
+# Rules  [[scratchpad]]  [[window_rule]]  [[layer_rule]]  =====================
+[[scratchpad]]
+name        = "magic"
+layout.mode = "scrolling"
+
+[[scratchpad]]
+name             = "web"
+layout.mode      = "scrolling"
+spawn_when_empty = "zen-beta"
+hide_when_empty  = true
+
+[[window_rule]]
+match.is_floating = true
+default_position  = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.is_floating     = false
+default_floating_size = { width = 0.45, height = 0.55 }
+default_position      = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.is_alone            = true
+match.is_floating         = false
+default_maximize_to_edges = true
+border_width              = 0
+corner_radius             = 0
+
+[[window_rule]]
+match.app_id       = "^zen.*$"
+default_scratchpad = "web"
+
+[[window_rule]]
+match.app_id             = "^termfilechooser$"
+default_floating         = true
+default_floating_size_px = { width = 900, height = 600 }
+
+[[window_rule]]
+match.app_id             = "^(xdg-desktop-portal-.*|dev[.]noctalia[.]UmbrielSharePicker)$"
+default_floating         = true
+default_floating_size_px = { width = 900, height = 600 }
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized  = false
+
+# Keybinds  [keybinds], grouped: apps, noctalia, focus, workspaces, media  ====
+[keybinds]
+
+# Applications
+"Mod+Return" = { action = "spawn kitty -1",      repeat = false }
+"Mod+C"      = { action = "spawn kitty -1 nvim", repeat = false }
+"Mod+E"      = { action = "spawn kitty -1 yazi", repeat = false }
+"Mod+B"      = "scratchpad-toggle web"
+
+# Noctalia
+"Mod+D"           = { action = "spawn noctalia msg panel-toggle launcher"            , repeat = false }
+"Mod+N"           = { action = "spawn noctalia msg panel-toggle control-center"      , repeat = false }
+"Mod+Ctrl+B"      = { action = "spawn noctalia msg settings-toggle"                  , repeat = false }
+"Mod+Shift+Q"     = { action = "spawn noctalia msg panel-toggle session"             , repeat = false }
+"Mod+Ctrl+N"      = { action = "spawn noctalia msg notification-clear-history"       , repeat = false }
+"Mod+V"           = { action = "spawn noctalia msg panel-toggle clipboard"           , repeat = false }
+"Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-region"                , repeat = false }
+"Mod+Print"       = { action = "spawn noctalia msg screenshot-fullscreen"            , repeat = false }
+"Mod+Alt+Print"   = { action = "spawn noctalia msg plugin fel/ocr:ocr all ocr-region", repeat = false }
+
+# Record and replay
+"Mod+R"       = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all start focused", repeat = false }
+"Mod+Shift+R" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all start region" , repeat = false }
+"Mod+Alt+R"   = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all start portal" , repeat = false }
+"Mod+Ctrl+R"  = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all stop"         , repeat = false }
+"Mod+F9"      = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all replay-toggle", repeat = false }
+"Mod+F10"     = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all replay-save"  , repeat = false }
+
+# Utilities
+"Mod+Shift+C"     = { action = "spawn hyprpicker -a" , repeat = false }
+"Mod+Shift+Space" = { action = "keyboard-layout-next", repeat = false }
+
+# Focus and move
+"Mod+H"       = "window-focus-or-output-left"
+"Mod+J"       = "window-focus-or-output-down"
+"Mod+K"       = "window-focus-or-output-up"
+"Mod+L"       = "window-focus-or-output-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+
+# Window state
+"Mod+Q"       = { action = "window-close"            , repeat = false }
+"Mod+Alt+Q"   = { action = "window-kill"             , repeat = false }
+"Mod+F"       = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-floating"  , repeat = false }
+
+# Workspaces
+"Mod+1"         = { action = "workspace-switch 1 --create" , repeat = false }
+"Mod+2"         = { action = "workspace-switch 2 --create" , repeat = false }
+"Mod+3"         = { action = "workspace-switch 3 --create" , repeat = false }
+"Mod+4"         = { action = "workspace-switch 4 --create" , repeat = false }
+"Mod+5"         = { action = "workspace-switch 5 --create" , repeat = false }
+"Mod+6"         = { action = "workspace-switch 6 --create" , repeat = false }
+"Mod+7"         = { action = "workspace-switch 7 --create" , repeat = false }
+"Mod+8"         = { action = "workspace-switch 8 --create" , repeat = false }
+"Mod+9"         = { action = "workspace-switch 9 --create" , repeat = false }
+"Mod+0"         = { action = "workspace-switch 10 --create", repeat = false }
+"Mod+S"         = "scratchpad-toggle magic"
+"Mod+Shift+1"   = { action = "window-move-to-workspace 1 --create" , repeat = false }
+"Mod+Shift+2"   = { action = "window-move-to-workspace 2 --create" , repeat = false }
+"Mod+Shift+3"   = { action = "window-move-to-workspace 3 --create" , repeat = false }
+"Mod+Shift+4"   = { action = "window-move-to-workspace 4 --create" , repeat = false }
+"Mod+Shift+5"   = { action = "window-move-to-workspace 5 --create" , repeat = false }
+"Mod+Shift+6"   = { action = "window-move-to-workspace 6 --create" , repeat = false }
+"Mod+Shift+7"   = { action = "window-move-to-workspace 7 --create" , repeat = false }
+"Mod+Shift+8"   = { action = "window-move-to-workspace 8 --create" , repeat = false }
+"Mod+Shift+9"   = { action = "window-move-to-workspace 9 --create" , repeat = false }
+"Mod+Shift+0"   = { action = "window-move-to-workspace 10 --create", repeat = false }
+"Mod+Shift+S"   = { action = "window-move-to-scratchpad magic"     , repeat = false }
+"Mod+O"         = { action = "overview-toggle"                     , repeat = false }
+"Mod+WheelDown" = { action = "workspace-next"    , cooldown_ms = 150 }
+"Mod+WheelUp"   = { action = "workspace-previous", cooldown_ms = 150 }
+
+# Scrolling layout
+"Mod+bracketright"       = "window-focus-right"
+"Mod+bracketleft"        = "window-focus-left"
+"Mod+Shift+bracketright" = "column-move-right"
+"Mod+Shift+bracketleft"  = "column-move-left"
+"Mod+Equal"              = "window-cycle-primary-extent"
+"Mod+Minus"              = "window-cycle-primary-extent-back"
+"Mod+Comma"              = "window-consume-or-expel-left"
+"Mod+Period"             = "window-consume-or-expel-right"
+
+# Media and brightness
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up"                      , allow_when_locked = true, repeat = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down"                    , allow_when_locked = true, repeat = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute"                    , allow_when_locked = true, repeat = true }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up"                  , allow_when_locked = true, repeat = false }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down"                , allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn noctalia msg media next"                     , allow_when_locked = true, repeat = false }
+"XF86AudioPause"        = { action = "spawn noctalia msg media toggle"                   , allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle"                   , allow_when_locked = true, repeat = false }
+"XF86AudioPrev"         = { action = "spawn noctalia msg media previous"                 , allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"      = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+"Mod+M"                 = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+
+"Mod+Escape" = "session-quit"

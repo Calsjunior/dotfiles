@@ -14,7 +14,7 @@
   };
 
   desktop = {
-    hyprland.enable = true;
+    umbriel.enable = true;
     noctalia = {
       enable = true;
       storageKeyFile = osConfig.sops.secrets.noctalia_storage_key.path or null;
