@@ -67,7 +67,7 @@ local directions = {
 
 for key, dir in pairs(directions) do
   bind(key,               hl.dsp.focus({ direction = dir }))
-  bind("SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
+  bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
 end
 
 bind("Q", hl.dsp.window.close())
