@@ -11,6 +11,8 @@
     '';
   };
 
+  cli.ollama.enable = true;
+
   gui.gaming = {
     enable = true;
     lutris.gamePath = "${config.home.homeDirectory}/games/library";
