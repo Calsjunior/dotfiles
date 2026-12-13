@@ -241,7 +241,7 @@ widget_order = [
     box_height = 0.0
     box_width = 0.0
     cx = 960.0
-    cy = 236.0
+    cy = 236.00001525878906
     output = "DP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -278,6 +278,9 @@ clipboard_history_max_entries = 10000
 font_family = "Lilex Nerd Font Mono"
 polkit_agent = true
 
+    [shell.keyboard_layout.custom_labels]
+    "Khmer (Cambodia)" = "KH"
+
     [shell.launcher]
     category_icons_only = true
     layout = "simple"
@@ -293,8 +296,8 @@ polkit_agent = true
 builtin = "Gruvbox"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "hyprland", "qt" ]
-    community_ids = [ "zen-browser", "discord", "telegram", "zathura", "hyprtoolkit" ]
+    builtin_ids = [ "gtk3", "gtk4", "qt", "umbriel" ]
+    community_ids = [ "zen-browser", "discord", "telegram", "zathura" ]
 
 [wallpaper]
 directory = "/home/cal/Pictures/wallpapers"

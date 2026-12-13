@@ -52,9 +52,7 @@
     sudo.enable = true;
   };
 
-  wm = {
-    hyprland.enable = true;
-  };
+  wm.umbriel.enable = true;
 
   desktop = {
     gpu-screen-recorder.enable = true;
