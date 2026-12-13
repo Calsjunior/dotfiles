@@ -336,6 +336,7 @@
         desktopEntries.yazi = {
           name = "Yazi";
           exec = "${yaziWindow} %F";
+          icon = "${pkgs.yazi-unwrapped}/share/pixmaps/yazi.png";
           terminal = false;
           mimeType = [ "inode/directory" ];
           categories = [
