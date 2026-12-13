@@ -85,7 +85,12 @@ end)
 -- Workspaces & Special Workspace =============================================
 for i = 1, 10 do
   local key = tostring(i % 10)
-  bind(key,               hl.dsp.focus({ workspace = i }))
+  bind(key, function()
+    if hl.get_active_special_workspace() ~= nil then
+      hl.dispatch(hl.dsp.workspace.toggle_special("magic"))
+    end
+    hl.dispatch(hl.dsp.focus({ workspace = i }))
+  end)
   bind("SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
