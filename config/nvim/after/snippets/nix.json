@@ -3,21 +3,15 @@
     "prefix": "nixmod",
     "body": [
       "{ config, lib, ... }:",
-      "let",
-      "  cfg = config.${1:sys.name};",
-      "in",
       "{",
-      "  options.$1 = {",
-      "    enable = lib.mkEnableOption \"${2:description}\";",
-      "    $3",
-      "  };",
+      "  options.$1.enable = lib.mkEnableOption \"${2:description}\";",
       "",
-      "  config = lib.mkIf cfg.enable {",
+      "  config = lib.mkIf config.$1.enable {",
       "    $0",
       "  };",
       "}"
     ],
-    "description": "Module skeleton with enable option and cfg alias"
+    "description": "NixOS / Home Manager enable option module"
   },
   "mkOption": {
     "prefix": "mkopt",
