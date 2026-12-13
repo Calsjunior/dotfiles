@@ -37,6 +37,12 @@ in
       description = "Packages added to Noctalia's PATH regardless of which plugins are enabled.";
     };
 
+    settings = lib.mkOption {
+      type = (pkgs.formats.toml { }).type;
+      default = { };
+      description = "Noctalia settings, merged with the module's own.";
+    };
+
     storageKeyFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -69,31 +75,34 @@ in
     programs.noctalia = {
       enable = true;
       package = noctalia;
-      settings = {
-        plugins = {
-          auto_update = "none";
-          enabled = lib.attrNames cfg.plugins;
-          source = [
-            {
-              kind = "git";
-              location = "https://github.com/noctalia-dev/official-plugins";
-              name = "official";
-            }
-            {
-              kind = "git";
-              location = "https://github.com/noctalia-dev/community-plugins";
-              name = "community";
-            }
-          ];
-        };
-        plugin_settings = lib.filterAttrs (_: s: s != { }) (lib.mapAttrs (_: p: p.settings) cfg.plugins);
-      }
-      // lib.optionalAttrs (cfg.storageKeyFile != null) {
-        storage = {
-          key_source = "file";
-          key_file = cfg.storageKeyFile;
-        };
-      };
+      settings = lib.mkMerge [
+        {
+          plugins = {
+            auto_update = lib.mkDefault "none";
+            enabled = lib.attrNames cfg.plugins;
+            source = [
+              {
+                kind = "git";
+                location = "https://github.com/noctalia-dev/official-plugins";
+                name = "official";
+              }
+              {
+                kind = "git";
+                location = "https://github.com/noctalia-dev/community-plugins";
+                name = "community";
+              }
+            ];
+          };
+          plugin_settings = lib.filterAttrs (_: s: s != { }) (lib.mapAttrs (_: p: p.settings) cfg.plugins);
+        }
+        (lib.mkIf (cfg.storageKeyFile != null) {
+          storage = {
+            key_source = "file";
+            key_file = cfg.storageKeyFile;
+          };
+        })
+        cfg.settings
+      ];
     };
 
     xdg.configFile."noctalia/settings.toml".source =
