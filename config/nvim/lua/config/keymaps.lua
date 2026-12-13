@@ -7,7 +7,11 @@ local nmap_leader = function(sfx, rhs, desc, opts) map("n", "<leader>" .. sfx, r
 local xmap_leader = function(sfx, rhs, desc, opts) map("x", "<leader>" .. sfx, rhs, vim.tbl_extend("force", { desc = desc }, opts or {})) end
 
 -- Basic mappings =============================================================
-map({ "n", "i" }, "<Esc>", "<Cmd>noh<CR><Esc>", { desc = "Escape and clear hlsearch" })
+map("i", "<Esc>", "<Cmd>noh<CR><Esc>", { desc = "Escape and clear hlsearch" })
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear hlsearch and multicursors" })
 nmap("Y", "y$", "Yank to end of line")
 
 nmap("H", "_", "Start of line (non-blank)")
