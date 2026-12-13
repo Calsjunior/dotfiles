@@ -250,7 +250,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
         clock_style = "digital"
-        format = "{:%H:%M %p}"
+        format = "{:%I:%M %p}"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 0.0
@@ -264,7 +264,7 @@ widget_order = [
     type = "clock"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
-        format = "{:%H:%M %p}"
+        format = "{:%I:%M %p}"
 
 [nightlight]
 enabled = true
