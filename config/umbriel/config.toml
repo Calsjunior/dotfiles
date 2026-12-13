@@ -88,6 +88,9 @@ corner_radius = 14
 titles        = false
 close_buttons = false
 
+[layout]
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+
 [layout.struts]
 left   = -2
 right  = -2
