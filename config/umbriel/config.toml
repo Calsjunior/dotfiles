@@ -141,6 +141,7 @@ default_scratchpad = "web"
 [[window_rule]]
 match.app_id             = "^termfilechooser$"
 default_floating         = true
+default_pinned           = true
 default_floating_size_px = { width = 900, height = 600 }
 
 [[window_rule]]
