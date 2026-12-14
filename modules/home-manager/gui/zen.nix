@@ -51,17 +51,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-
     programs.zen-browser = {
       enable = true;
       setAsDefaultBrowser = true;
-
       policies = {
         DisableTelemetry = true;
         DisableFirefoxStudies = true;
         DontCheckDefaultBrowser = true;
         DisablePocket = true;
-
         ExtensionSettings = builtins.listToAttrs (
           map (ext: {
             name = ext.id;
@@ -76,57 +73,22 @@ in
       profiles.default = {
         userChrome = lib.concatMapStrings (p: ''@import "${p}";'' + "\n") cfg.chromeImports;
         userContent = lib.concatMapStrings (p: ''@import "${p}";'' + "\n") cfg.contentImports;
-
         search = {
           force = true;
           default = "ddg";
         };
-        extensionButtons = {
-          "unified-extensions-area" = map (ext: ext.id) (builtins.attrValues extensions);
-        };
+        extensionButtons."unified-extensions-area" = map (ext: ext.id) (builtins.attrValues extensions);
         isDefault = true;
+        /*nixfmt:disable*/
         keyboardShortcuts = [
-          {
-            id = "zen-compact-mode-toggle";
-            key = "c";
-            modifiers = {
-              control = false;
-              alt = true;
-            };
-          }
-          {
-            id = "zen-compact-mode-show-sidebar";
-            key = "c";
-            modifiers = {
-              control = true;
-              alt = true;
-            };
-          }
-          {
-            id = "zen-workspace-backward";
-            key = "q";
-            modifiers = {
-              control = true;
-              alt = true;
-            };
-          }
-          {
-            id = "zen-workspace-forward";
-            key = "q";
-            modifiers = {
-              control = true;
-              alt = true;
-            };
-          }
-          {
-            id = "key_inspector";
-            key = "f";
-            modifiers = {
-              control = true;
-              shift = true;
-            };
-          }
+          { id = "zen-compact-mode-show-sidebar"; key = "c"; modifiers = { control = true;  alt   = true; }; }
+          { id = "zen-compact-mode-toggle";       key = "c"; modifiers = { control = false; alt   = true; }; }
+          { id = "zen-workspace-backward";        key = "q"; modifiers = { control = true;  alt   = true; }; }
+          { id = "zen-workspace-forward";         key = "q"; modifiers = { control = true;  alt   = true; }; }
+          { id = "key_inspector";                 key = "f"; modifiers = { control = true;  shift = true; }; }
+          { id = "key_openAddons";                key = "a"; modifiers = { control = true;  shift = true; }; }
         ];
+        /*nixfmt:enable*/
 
         settings = {
           # Core Browser & Privacy
@@ -270,8 +232,6 @@ in
       };
     };
 
-    home.sessionVariables = {
-      BROWSER = "zen-beta";
-    };
+    home.sessionVariables.BROWSER = "zen-beta";
   };
 }
