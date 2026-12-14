@@ -335,7 +335,7 @@
 
         desktopEntries.yazi = {
           name = "Yazi";
-          exec = "${yaziWindow} %F";
+          exec = "${config.cli.yazi.terminalCmd} -e yazi %F";
           icon = "${pkgs.yazi-unwrapped}/share/pixmaps/yazi.png";
           terminal = false;
           mimeType = [ "inode/directory" ];
@@ -347,9 +347,7 @@
 
         mimeApps = {
           enable = true;
-          defaultApplications = {
-            "inode/directory" = [ "yazi.desktop" ];
-          };
+          defaultApplications."inode/directory" = [ "yazi.desktop" ];
         };
       };
   };
