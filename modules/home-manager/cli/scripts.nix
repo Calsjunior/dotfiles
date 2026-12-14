@@ -42,7 +42,7 @@
           nix-search-tv
         ];
         text = ''
-          ${builtins.replaceStrings [ "ctrl-n" "ctrl-p" ] [ "alt-n" "alt-p" ] (
+          ${builtins.replaceStrings [ "ctrl-n" "ctrl-p" "ctrl-h" ] [ "alt-n" "alt-p" "alt-m" ] (
             builtins.readFile "${pkgs.nix-search-tv.src}/nixpkgs.sh"
           )}
         '';
