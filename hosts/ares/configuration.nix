@@ -38,6 +38,7 @@
       enable = true;
       warp = {
         enable = true;
+        autostart = false;
         gateways = [ "192.168.0.1" ];
         privateKeyFile = config.sops.secrets.wg_private_key_ares.path;
         reserved = [
