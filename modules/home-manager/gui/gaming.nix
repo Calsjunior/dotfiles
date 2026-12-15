@@ -24,8 +24,8 @@ let
   };
 
   sdlWayland = {
-    SDL_VIDEO_DRIVER = "wayland";
-    SDL_VIDEODRIVER = "wayland";
+    SDL_VIDEO_DRIVER = "wayland,x11";
+    SDL_VIDEODRIVER = "wayland,x11";
   };
 
 in
