@@ -98,6 +98,24 @@
 
     xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/config/nvim";
 
+    # Hide extra neovim desktop entry if using nightly version
+    xdg.desktopEntries =
+      lib.mkIf
+        (
+          (inputs ? neovim-nightly-overlay)
+          &&
+            (inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default or null) != null
+        )
+        {
+          "nvim" = {
+            name = "Neovim wrapper";
+            exec = "nvim %F";
+            settings = {
+              NoDisplay = "true";
+            };
+          };
+        };
+
     home.sessionVariables = {
       VISUAL = "nvim";
       MANPAGER = "nvim +Man!";
