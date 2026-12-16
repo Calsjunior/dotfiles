@@ -33,6 +33,7 @@
           enable = false;
         };
       };
+      rgb.enable = true;
     };
     network = {
       enable = true;
