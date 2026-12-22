@@ -19,8 +19,7 @@
       enable = true;
       storageKeyFile = osConfig.sops.secrets.noctalia_storage_key.path or null;
       settings = lib.mkIf (osConfig.wm.umbriel.enable or false) {
-        # FIX: allow launcher to launch terminal apps; a hack until new release where ''umbriel msg spawn "$CMD"'' can be used.
-        shell.launch_apps_custom_command = ''sh -c 'if [ -t 0 ]; then exec sh -c "$0"; else exec umbriel msg spawn "$0"; fi' "$CMD"'';
+        shell.launch_apps_custom_command = ''umbriel msg spawn "$CMD"'';
       };
       plugins = lib.mkMerge [
         {
