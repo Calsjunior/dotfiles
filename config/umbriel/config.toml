@@ -24,7 +24,6 @@ workspaces = "global"
 mode           = "1920x1080@165"
 scale          = 1.0
 workspaces     = "global"
-direct_scanout = false
 
 [[workspace]]
 name = "1"
