@@ -85,6 +85,14 @@ now(function() require("mini.tabline").setup() end)
 -- Text editing ==============================================================
 now_if_args(function() require("mini.completion").setup() end)
 
+later(function()
+  require('mini.basics').setup({
+    options  = { basic  = false },
+    mappings = { search = true },
+  })
+end)
+
+
 later(function() require("mini.pairs").setup() end)
 
 later(function() require("mini.move").setup() end)
