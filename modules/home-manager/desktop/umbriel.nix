@@ -3,7 +3,6 @@
   lib,
   osConfig,
   dotfilesPath,
-  pkgs,
   ...
 }:
 {
@@ -15,10 +14,6 @@
         assertion = osConfig.wm.umbriel.enable;
         message = "Home Manager umbriel requires system-level umbriel (wm.umbriel.enable = true).";
       }
-    ];
-
-    home.packages = with pkgs; [
-      hyprpicker
     ];
 
     xdg.configFile."umbriel".source =

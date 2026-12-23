@@ -182,8 +182,8 @@ blur_optimized  = false
 "Mod+F10"     = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all replay-save"  , repeat = false }
 
 # Utilities
-"Mod+Shift+C"     = { action = "spawn hyprpicker -a" , repeat = false }
-"Mod+Shift+Space" = { action = "keyboard-layout-next", repeat = false }
+"Mod+Shift+C"     = { action = "spawn noctalia msg color-pick", repeat = false }
+"Mod+Shift+Space" = { action = "keyboard-layout-next"         , repeat = false }
 
 # Focus and move
 "Mod+H"       = "window-focus-or-output-left"
