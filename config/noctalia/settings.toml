@@ -81,7 +81,7 @@ widget_spacing = 8
     enabled = true
     fill = "surface_container"
     id = "g3"
-    members = [ "notifications", "recorder", "widget", "ocr", "widget_2" ]
+    members = [ "notifications", "recorder", "widget", "ocr", "mirror" ]
     opacity = 1.0
     padding = 10.0
 
@@ -317,6 +317,9 @@ display_mode = "graphic"
 [widget.clock_date]
 format = "{:%I:%M %p} - {:%A, %B %d}"
 type = "clock"
+
+[widget.mirror]
+type = "elijaharch/wl-screen-mirror:mirror"
 
 [widget.network]
 show_label = false

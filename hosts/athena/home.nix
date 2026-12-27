@@ -11,7 +11,7 @@
   desktop = {
     noctalia = {
       plugins = {
-        "profidev/hypr-screen-mirror".extraPaths = with pkgs; [ socat ];
+        "elijaharch/wl-screen-mirror".extraPaths = with pkgs; [ wl-mirror ];
         "noctalia/screen_recorder".settings.video_encoder = lib.mkForce "cpu";
       };
     };
