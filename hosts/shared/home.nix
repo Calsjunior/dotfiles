@@ -71,7 +71,7 @@
     ssh.enable = true;
     yazi = {
       enable = true;
-      terminalCmd = "${pkgs.kitty}/bin/kitty -1";
+      terminalCmd = "${pkgs.kitty}/bin/kitty";
     };
   };
 
