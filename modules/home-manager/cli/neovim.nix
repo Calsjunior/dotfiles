@@ -48,9 +48,10 @@
                   git:
                     autoFetch: false
                     overrideGpg: true
-                    branchLogCmd: 'git log --graph --color=always --abbrev-commit --decorate --date=iso --pretty=medium {{branchName}} --'
-                    allBranchesLogCmds:
-                      - 'git log --all --graph --color=always --abbrev-commit --decorate --date=iso --pretty=medium'
+                    branchLogs:
+                      - command: 'git log --graph --color=always --abbrev-commit --decorate --date=iso --pretty=medium {{branchName}} --'
+                    allBranchesLogs:
+                      - command: 'git log --all --graph --color=always --abbrev-commit --decorate --date=iso --pretty=medium'
                   update:
                     method: 'never'
                   notARepository: 'quit'
