@@ -1,3 +1,6 @@
+# window manager module should always define
+# services.displayManager.defaultSession so that other modules can reference
+# it.
 {
   config,
   lib,
