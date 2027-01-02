@@ -58,5 +58,9 @@
 
   desktop = {
     gpu-screen-recorder.enable = true;
+    keyring = {
+      enable = true;
+      unlockOnLogin = [ "ly" ];
+    };
   };
 }
